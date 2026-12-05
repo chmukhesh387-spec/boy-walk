@@ -22,12 +22,14 @@ jobs:
       - name: Install Chrome (for Remotion)
         run: |
           sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
+          sudo apt-get install -y chromium-browser
+          echo "CHROME_PATH=/usr/bin/chromium-browser" >> $GITHUB_ENV
 
       - name: Render WalkTest
         env:
           TEMP: /tmp/remotion-tmp
           TMP: /tmp/remotion-tmp
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium-browser
         run: |
           mkdir -p "$TEMP"
           npx remotion render index.js WalkTest out/boy-walk/video.mp4 \
